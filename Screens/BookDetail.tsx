@@ -115,53 +115,30 @@ const styles = StyleSheet.create({
         shadowRadius: 5,
     },
     infoWrapper: {
-        alignItems: "center",
-        marginTop: 30,
-        paddingHorizontal: 20,
-        gap: 8,
+
     },
     bookTitle: {
-        fontSize: 26,
-        fontWeight: "bold",
-        textAlign: 'center',
-        color: '#222',
-        marginBottom: 5,
+
     },
     authorText: {
-        fontSize: 18,
-        color: '#555',
-        fontWeight: '500',
+
     },
     detailText: {
-        fontSize: 16,
-        color: '#777',
+
     },
     statusBadge: {
-        marginTop: 10,
-        backgroundColor: '#e0f7fa',
-        paddingHorizontal: 15,
-        paddingVertical: 5,
-        borderRadius: 20,
+
     },
     statusText: {
-        color: '#006064',
-        fontWeight: 'bold',
+
     },
     buttonContainer: {
-        marginTop: 40,
-        alignItems: 'center',
+
     },
     deleteButton: {
-        backgroundColor: '#FFEBEE',
-        paddingVertical: 12,
-        paddingHorizontal: 40,
-        borderRadius: 8,
-        borderWidth: 1,
-        borderColor: '#FFCDD2'
+
     },
     deleteButtonText: {
-        color: '#D32F2F',
-        fontWeight: 'bold',
-        fontSize: 16
+
     }
 });

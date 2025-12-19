@@ -5,11 +5,9 @@ import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { PagesStackParamList } from '../Navigator/types';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
-// 1. İMPORTLARIMIZI EKLİYORUZ
 import { useDispatch, useSelector } from 'react-redux';
-import { setBooks } from '../Slices/BookSlice'; // Senin yazdığın Slice aksiyonu
-import { RootState } from '../Redux/store'; // Tip güvenliği için
+import { setBooks } from '../Slices/BookSlice';
+import { RootState } from '../Redux/store';
 
 type Nav = StackNavigationProp<PagesStackParamList, 'ListBook'>;
 
@@ -70,23 +68,46 @@ const ListBook = () => {
     navigation.navigate('BookDetail', { bookId: book.serialNo });
   };
 
+  
+
 
   const getStatusColor = (status: string) => {
-    if (status === 'OKUNDU') return '#4CAF50';
-    if (status === 'OKUNUYOR') return '#2196F3';
+    if (status === 'READ') return '#4CAF50';
+    if (status === 'READING') return '#2196F3';
     return '#FF9800';
   };
 
+  const  getStatusLabel=(status:string)=>{
+    if(status==='READ')
+      return 'OKUNDU'
+    else if(status==='READING')
+      return 'OKUNUYOR'
+    else
+      return 'OKUNACAK'
+  }
   const renderItem = ({ item }: { item: any }) => (
+
     <TouchableOpacity
       style={styles.card}
       activeOpacity={0.7}
       onPress={() => handlePressBook(item)}
     >
       <View style={styles.cardContent}>
-        <Text style={styles.bookTitle}>{item.title}</Text>
+        <View style={[styles.anchor, { backgroundColor: getStatusColor(item.status) }]}>
+          <Text style={styles.anchorText}>{item.title.charAt(0)}</Text>
+        </View>
+        <View style={styles.bu}>
+          <Text style={styles.bookTitle}>{item.title}</Text>
+          <Text style={styles.authorText}>{item.author}</Text>
+          <View style={[styles.statusBadge, { borderColor: getStatusColor(item.status) }]}>
+            <Text style={[styles.statusText, { color: getStatusColor(item.status) }]}>
+              {getStatusLabel(item.status)} {/* Örn: OKUNDU */}
+            </Text>
+          </View>
+        </View>
       </View>
     </TouchableOpacity>
+
   );
 
   return (
@@ -104,10 +125,12 @@ const ListBook = () => {
       />
 
       <View style={styles.floatingButtonContainer}>
-        <ButtonComponent
-          text='Yeni Kitap Ekle'
+        <TouchableOpacity
           onPress={() => navigation.navigate("AddBook")}
-        />
+          style={styles.buton}
+        >
+          <Text style={styles.butonText}>+</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -115,103 +138,112 @@ const ListBook = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingTop: 20,
   },
   headerContainer: {
-    padding: 20,
-    backgroundColor: '#fff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    backgroundColor: 'rgba(126, 188, 212, 0.71)',
+    height: 70,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   headerTitle: {
-    fontSize: 32,
-    fontWeight: '800',
-    color: "#1a1a1a",
+    fontSize: 28,
+    fontWeight: '500',
+    color: 'white',
   },
   headerSubtitle: {
-    fontSize: 14,
-    color: "#888",
-    marginTop: 4,
+    fontSize: 16,
+    color: 'rgba(255, 255, 255, 0.53)',
+    fontWeight: '400',
   },
   listContent: {
-    paddingHorizontal: 20,
+    width: '100%',
+    paddingBottom: 20,
+    gap: 15,
+    paddingHorizontal: 15,
     paddingTop: 20,
-    paddingBottom: 100,
-  },
-  card: {
     backgroundColor: 'white',
-    borderRadius: 16,
-    marginBottom: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 12,
-    // Modern gölge (Shadow) ayarları
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    elevation: 3, // Android için
   },
-  imagePlaceholder: {
-    width: 60,
-    height: 80,
-    borderRadius: 8,
-    backgroundColor: '#333',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 16,
-  },
-  imagePlaceholderText: {
-    color: '#fff',
-    fontSize: 24,
-    fontWeight: 'bold',
+  // --- KARTIN ANA GÖVDESİ ---
+  card: {
+    padding: 15,
+    borderRadius: 20,
+    backgroundColor: 'white',
+    elevation: 5,
+    marginBottom: 5,
   },
   cardContent: {
-    flex: 1,
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  anchor: {
+    width: 50,
+    height: 50,
+    backgroundColor: 'rgba(126, 188, 212, 0.71)',
+    borderRadius: 25,
+    alignItems: 'center',
     justifyContent: 'center',
+
+  },
+  anchorText: {
+    fontWeight: 'bold',
+    fontSize: 28,
+    color: 'white'
   },
   bookTitle: {
     fontSize: 18,
-    fontWeight: "700",
-    color: "#222",
+    fontWeight: 'bold',
+    color: '#333',
+    textAlign: 'left',
     marginBottom: 4,
   },
   authorText: {
     fontSize: 14,
-    color: "#666",
-    marginBottom: 8,
+    color: '#666',
+    textAlign: 'left',
   },
-  badgesContainer: {
-    flexDirection: 'row',
-    gap: 8,
+  bu: {
+    justifyContent: 'space-between',
+    paddingLeft: 15,
+    flex: 1,
+    alignItems: 'flex-start'
   },
-  badge: {
-    paddingHorizontal: 8,
+  statusBadge: {
+
+    marginTop: 10,
+    borderWidth: 1,
+    borderRadius: 12,
+    justifyContent: 'center',
     paddingVertical: 4,
-    borderRadius: 6,
+    paddingHorizontal: 10,
+    alignSelf: 'flex-start'
+
+
   },
-  badgeText: {
+  statusText: {
     fontSize: 10,
-    fontWeight: '600',
-    color: '#555',
-    textTransform: 'uppercase',
-  },
-  arrowContainer: {
-    paddingLeft: 10,
-  },
-  arrowText: {
-    fontSize: 24,
-    color: '#ccc',
-    fontWeight: '300',
+    alignSelf: 'center',
+    fontWeight: 'bold',
   },
   floatingButtonContainer: {
+    padding: 40,
+    alignItems: 'center',
     position: 'absolute',
-    bottom: 30,
-    left: 20,
-    right: 20,
+    right: 0,
+    bottom: 60,
+
   },
+  buton: {
+    backgroundColor: 'rgba(176, 99, 175, 0.95)',
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  butonText: {
+    fontSize: 32
+  }
 });
 
 export default ListBook

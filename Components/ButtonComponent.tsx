@@ -20,17 +20,19 @@ export default ButtonComponent
 
 const styles = StyleSheet.create({
     buton: {
-        width: 170,
+        width: 220,
         height: 45,
-        backgroundColor: '#edefefff',
-        borderRadius: 20,
+        backgroundColor: '#rgba(126, 188, 212, 0.71)',
+        borderRadius: 14,
         justifyContent: 'center',
         alignItems: 'center',
-        borderWidth: 1,
-        borderColor: '#63d2e3ff',
+        borderWidth: 0,
+        borderColor: '#2b3738ff',
     },
     text: {
         fontSize: 17,
         fontWeight: 500,
+        color: 'white'
+
     }
 })

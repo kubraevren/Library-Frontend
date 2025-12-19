@@ -7,7 +7,6 @@ import ButtonComponent from '../Components/ButtonComponent'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const BASE_URL = 'http://192.168.120.55:8080';
-
 const Login = ({ navigation }: any) => {
     const dispatch = useDispatch();
 
@@ -38,7 +37,7 @@ const Login = ({ navigation }: any) => {
                 Alert.alert("Giriş Başarılı!", "HOŞGELDİN!");
                 dispatch(login(data));
             } else {
-                const mesaj = data?.message  || "Email veya şifre hatalı!";
+                const mesaj = data?.message || "Email veya şifre hatalı!";
                 Alert.alert("Giriş Başarısız", mesaj);
             }
         } catch (error) {

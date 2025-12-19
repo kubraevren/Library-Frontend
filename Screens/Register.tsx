@@ -12,43 +12,43 @@ const Register = ({ navigation }: any) => {
   const [password, setPassword] = useState('');
 
 
- const handleRegister = async () => {
+  const handleRegister = async () => {
     console.log("Gönderilecek Veriler:", { username, email, password });
 
     if (!username || !email || !password) {
-        Alert.alert("Hata", "Lütfen tüm alanları doldurunuz.");
-        return;
+      Alert.alert("Hata", "Lütfen tüm alanları doldurunuz.");
+      return;
     }
 
     try {
-        const response = await fetch(`${BASE_URL}/user`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ 
-              username: username, 
-              email: email,
-              password: password 
-          })
-        });
+      const response = await fetch(`${BASE_URL}/user`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: username,
+          email: email,
+          password: password
+        })
+      });
 
-        if (!response.ok) {
-            const errorText = await response.text(); 
-            console.log("Sunucu Hatası:", errorText);
-            Alert.alert("Kayıt Başarısız", "Hata: " + (errorText || "Bir şeyler ters gitti."));
-            return;
-        }
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.log("Sunucu Hatası:", errorText);
+        Alert.alert("Kayıt Başarısız", "Hata: " + (errorText || "Bir şeyler ters gitti."));
+        return;
+      }
 
-        const raw = await response.text();
-        if (raw) {
-          console.log("Kayıt cevabı:", raw);
-        }
+      const raw = await response.text();
+      if (raw) {
+        console.log("Kayıt cevabı:", raw);
+      }
 
-        Alert.alert("Başarılı", "Kayıt oluşturuldu, giriş yapabilirsiniz.");
-        navigation.navigate('Login');
+      Alert.alert("Başarılı", "Kayıt oluşturuldu, giriş yapabilirsiniz.");
+      navigation.navigate('Login');
 
     } catch (error) {
-        console.error("Fetch Hatası:", error);
-        Alert.alert("Hata", "Sunucuya bağlanılamadı.");
+      console.error("Fetch Hatası:", error);
+      Alert.alert("Hata", "Sunucuya bağlanılamadı.");
     }
   }
   return (

@@ -24,8 +24,11 @@ const AddBook = () => {
   const [status, setStatus] = useState<'READ' | 'READING' | 'TO_READ' | ''>('');
   const [modalVisible, setModalVisible] = useState(false);
 
-  const statusOptions = ['READ', 'READING', 'TO_READ'];
-
+const statusOptions = [
+    { label: 'OKUNDU', value: 'READ' },
+    { label: 'OKUNUYOR', value: 'READING' },
+    { label: 'OKUNACAK', value: 'TO_READ' }
+  ];
   const handleSave = async () => {
     if (!isbn || !title || !author || !pageCount || !status) {
       Alert.alert("Eksik Bilgi", "Lütfen tüm alanları doldurunuz ve bir durum seçiniz.");
@@ -40,7 +43,7 @@ const AddBook = () => {
     }
 
     const newBook = {
-      serialNo: parseInt(isbn), 
+      serialNo: parseInt(isbn),
       title: title,
       author: author,
       pageCount: parseInt(pageCount),
@@ -74,8 +77,8 @@ const AddBook = () => {
     }
   };
 
-  const handleSelectStatus = (selectedItem: any) => {
-    setStatus(selectedItem);
+  const handleSelectStatus = (selectedValue: string) => {
+    setStatus(selectedValue as 'READ' | 'READING' | 'TO_READ');
     setModalVisible(false);
   };
 
@@ -117,7 +120,7 @@ const AddBook = () => {
 
           <TouchableOpacity onPress={() => setModalVisible(true)}>
             <InputComponent
-              value={status}
+              value={statusOptions.find(opt=>opt.value===status)?.label}
               placeholder="Durum Seçiniz (Tıklayın)"
               onChangeText={() => { }}
               keyboardType={'default'}
@@ -142,12 +145,12 @@ const AddBook = () => {
             <Text style={styles.modalTitle}>Bir Durum Seçin</Text>
             <FlatList
               data={statusOptions}
-              keyExtractor={(item) => item}
+              keyExtractor={(item) => item.value}
               renderItem={({ item }) => (
                 <TouchableOpacity
                   style={styles.modalItem}
-                  onPress={() => handleSelectStatus(item)}>
-                  <Text style={styles.modalItemText}>{item}</Text>
+                  onPress={() => handleSelectStatus(item.value)}>
+                  <Text style={styles.modalItemText}>{item.label}</Text>
                 </TouchableOpacity>
               )}
             />
